@@ -112,6 +112,10 @@ text_sensor:
 #        - "Stopped -> ${stopped}"
 #        - "Venting -> ${venting}"
 #        - "Error -> ${error}"
+#diagnostic: raw door status word as hex (hidden in Home Assistant until enabled)
+#  - platform: uapbridge
+#    type: raw_status
+#    name: "${friendly_name} Raw Status"
 
 button:
   - platform: uapbridge

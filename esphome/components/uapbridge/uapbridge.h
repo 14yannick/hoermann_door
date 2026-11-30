@@ -49,6 +49,8 @@ class UAPBridge : public uart::UARTDevice, public Component {
     virtual bool command_pending() const { return false; }
 
     virtual hoermann_state_t get_state() = 0;
+    // raw door status word (low byte = status bits, high byte bit0 = prewarn); diagnostics only
+    virtual uint16_t get_raw_status() = 0;
     virtual std::string get_state_string() = 0;
     virtual void set_venting(bool state) = 0;
     bool get_venting_enabled() const { return this->venting_enabled; }

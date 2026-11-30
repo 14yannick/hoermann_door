@@ -52,6 +52,7 @@ class UAPBridge_esp : public esphome::uapbridge::UAPBridge {
     bool command_pending() const override { return this->next_action != hoermann_action_none; }
 
     hoermann_state_t get_state() override;
+    uint16_t get_raw_status() override { return this->broadcast_status; }
     std::string get_state_string() override;
     void set_venting(bool state) override;
     void set_light(bool state) override;
